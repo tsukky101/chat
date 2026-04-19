@@ -1,4 +1,9 @@
-const socket = io();
+const serverUrl =
+  typeof window.__CHAT_SERVER__ === "string" && window.__CHAT_SERVER__.trim().length > 0
+    ? window.__CHAT_SERVER__.trim()
+    : undefined;
+
+const socket = serverUrl ? io(serverUrl, { transports: ["websocket", "polling"] }) : io();
 
 const form = document.getElementById("chat-form");
 const userInput = document.getElementById("user");

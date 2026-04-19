@@ -19,7 +19,12 @@
       </form>
     </main>
 
-    <script src="/socket.io/socket.io.js"></script>
+    <!-- Express 経由のローカルでは同一オリジンから供給。GitHub Pages では CDN を使用 -->
+    <script src="https://cdn.socket.io/4.8.3/socket.io.min.js" crossorigin="anonymous"></script>
+    <!-- チャットサーバーを別ホストに出したときはフル URL を設定（例: https://xxx.onrender.com） -->
+    <script>
+      window.__CHAT_SERVER__ = "";
+    </script>
     <script src="client.js"></script>
   </body>
 </html>
